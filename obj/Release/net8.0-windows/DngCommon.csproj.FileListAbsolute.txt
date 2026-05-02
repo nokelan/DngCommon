@@ -1,0 +1,12 @@
+C:\D_Project\DngCommon\bin\Release\net8.0-windows\DngCommon.deps.json
+C:\D_Project\DngCommon\bin\Release\net8.0-windows\DngCommon.dll
+C:\D_Project\DngCommon\bin\Release\net8.0-windows\DngCommon.pdb
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\DngCommon.csproj.AssemblyReference.cache
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\DngCommon.GeneratedMSBuildEditorConfig.editorconfig
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\DngCommon.AssemblyInfoInputs.cache
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\DngCommon.AssemblyInfo.cs
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\DngCommon.csproj.CoreCompileInputs.cache
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\DngCommon.dll
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\refint\DngCommon.dll
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\DngCommon.pdb
+C:\D_Project\DngCommon\obj\Release\net8.0-windows\ref\DngCommon.dll
