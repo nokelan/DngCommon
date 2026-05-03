@@ -69,7 +69,7 @@ public class DngSideNavPanel : Panel
     {
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint |
                  ControlStyles.OptimizedDoubleBuffer, true);
-        BackColor = Color.FromArgb(30, 41, 59);
+        BackColor = DngTheme.NavBack;
         Width     = EXPANDED_W;
         Cursor    = Cursors.Hand;
     }
@@ -99,14 +99,14 @@ public class DngSideNavPanel : Panel
         g.SmoothingMode     = SmoothingMode.AntiAlias;
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
-        using var bgBrush = new SolidBrush(Color.FromArgb(30, 41, 59));
+        using var bgBrush = new SolidBrush(BackColor);
         g.FillRectangle(bgBrush, ClientRectangle);
 
         // Header
         var hdr = new Rectangle(0, 0, Width, HEADER_H);
-        using var hdrBrush = new SolidBrush(Color.FromArgb(22, 30, 46));
+        using var hdrBrush = new SolidBrush(DngTheme.NavHeader);
         g.FillRectangle(hdrBrush, hdr);
-        using var hdrLine = new Pen(Color.FromArgb(50, 65, 90));
+        using var hdrLine = new Pen(DngTheme.NavSeparator);
         g.DrawLine(hdrLine, 0, HEADER_H - 1, Width, HEADER_H - 1);
 
         var hdrSf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
@@ -118,7 +118,7 @@ public class DngSideNavPanel : Panel
 
         // Items
         int y = HEADER_H + 6;
-        var textColor   = Color.FromArgb(148, 163, 184);
+        var textColor   = DngTheme.NavText;
         var iconSf      = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
         var labelSf     = new StringFormat { LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter };
 
@@ -126,7 +126,7 @@ public class DngSideNavPanel : Panel
         {
             if (item.IsSeparator)
             {
-                using var sepPen = new Pen(Color.FromArgb(50, 65, 90));
+                using var sepPen = new Pen(DngTheme.NavSeparator);
                 g.DrawLine(sepPen, 12, y + 8, Width - 12, y + 8);
                 y += 20;
                 continue;

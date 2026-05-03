@@ -34,6 +34,12 @@ public static class DngTheme
     public static Color GridSelectFore   { get; set; } = Color.FromArgb(20,  40,  80);
     public static Color GridRowHeader    { get; set; } = Color.FromArgb(245, 246, 250);
 
+    // ── SideNav ───────────────────────────────────────────────────────────
+    public static Color NavBack      { get; set; } = Color.FromArgb(30,  41,  59);
+    public static Color NavHeader    { get; set; } = Color.FromArgb(22,  30,  46);
+    public static Color NavSeparator { get; set; } = Color.FromArgb(50,  65,  90);
+    public static Color NavText      { get; set; } = Color.FromArgb(148, 163, 184);
+
     // ── Button palettes (Face, Hover, Pressed, Border, Text) ─────────────
     public static (Color Face, Color Hover, Color Pressed, Color Border, Color Text) BtnPrimary
         { get; set; } = (Color.FromArgb(67, 97, 238), Color.FromArgb(55, 84, 222), Color.FromArgb(42, 68, 200),

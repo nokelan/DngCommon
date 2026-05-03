@@ -10,6 +10,7 @@ public class DngLogViewer : UserControl
     private readonly RichTextBox _rtb;
     private readonly TextBox     _filterBox;
     private readonly List<(string text, LogLevel level, DateTime time)> _allLines = new();
+    private const int MaxLines = 5000;
     private bool _autoScroll    = true;
     private bool _showTimestamp = true;
 
@@ -51,7 +52,10 @@ public class DngLogViewer : UserControl
             Padding   = new Padding(6, 6, 6, 5)
         };
         toolbar.Paint += (_, e) =>
-            e.Graphics.DrawLine(new Pen(Color.FromArgb(220, 222, 235)), 0, toolbar.Height - 1, toolbar.Width, toolbar.Height - 1);
+        {
+            using var pen = new Pen(Color.FromArgb(220, 222, 235));
+            e.Graphics.DrawLine(pen, 0, toolbar.Height - 1, toolbar.Width, toolbar.Height - 1);
+        };
 
         _filterBox = new TextBox
         {
@@ -93,6 +97,12 @@ public class DngLogViewer : UserControl
         if (InvokeRequired) { Invoke(() => AppendLine(text, level)); return; }
         var entry = (text, level, DateTime.Now);
         _allLines.Add(entry);
+        if (_allLines.Count > MaxLines)
+        {
+            _allLines.RemoveRange(0, _allLines.Count - MaxLines);
+            RebuildView();
+            return;
+        }
         WriteToRtb(entry, _filterBox.Text.Trim());
     }
 
